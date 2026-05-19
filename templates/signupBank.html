@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amir's Bank</title>
+</head>
+<body>
+    <h1>Welcome to Amir's Bank</h1>
+    <hr>
+    <form method="POST">
+
+      <p>Username:</p>
+          <input type="text" name="username" maxlength="12">
+      <p>Password:</p>
+          <input type="password" name="password" maxlength="12">
+
+      <br><br>
+
+      <button type="submit" name="action" value="signup">Signup</button>
+    </form>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, msg in messages %}
+            <p style="color:red;">{{ msg }}</p>
+        {% endfor %}
+    {% endwith %}
+</body>
+</html>
