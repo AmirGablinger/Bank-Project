@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Amir's Bank</title>
+</head>
+<body>
+    <h2>Welcome {{ username }}</h2>
+    <h2>Balance: {{ balance }}</h2>
+    <form method="POST">
+    <input type="number" name="amount" required>
+
+    <button name="action" value="deposit">Deposit</button>
+    <button name="action" value="withdraw">Withdraw</button>
+</form>
+
+<a href="/logout">Logout</a>
+</body>
+</html>
