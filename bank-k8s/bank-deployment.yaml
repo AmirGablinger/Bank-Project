@@ -19,7 +19,8 @@ spec:
     spec:
       containers:
       - name: bank-app
-        image: amirgablinger/bankv1:firstupload
+        image: amirgablinger/bankv1:v2
+        imagePullPolicy: Always
 
         ports:
         - containerPort: 5000

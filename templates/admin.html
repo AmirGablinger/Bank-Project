@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel</title>
+</head>
+<body>
+
+<h1>Admin Panel</h1>
+
+<p>Welcome admin {{ session.username }}</p>
+
+<hr>
+
+<h2>All Users</h2>
+
+<table border="1" cellpadding="5">
+
+    <tr>
+        <th>Username</th>
+        <th>Balance</th>
+        <th>Role</th>
+        <th>Frozen</th>
+        <th>Action</th>
+    </tr>
+
+    {% for user in users %}
+
+    <tr>
+
+        <td>{{ user.username }}</td>
+        <td>{{ user.balance }}</td>
+        <td>{{ user.role }}</td>
+
+        <td>
+            {% if user.frozen %}
+                Yes
+            {% else %}
+                No
+            {% endif %}
+        </td>
+
+        <td>
+
+            {% if user.username != session.username %}
+
+                {% if user.frozen %}
+                    <a href="/freeze/{{ user.username }}">Unfreeze</a>
+                {% else %}
+                    <a href="/freeze/{{ user.username }}">Freeze</a>
+                {% endif %}
+
+            {% else %}
+                Yourself
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+<br>
+
+<a href="/account">Back to Account</a>
+
+<br><br>
+
+<a href="/logout">Logout</a>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, msg in messages %}
+        <p style="color:red;">{{ msg }}</p>
+    {% endfor %}
+{% endwith %}
+
+</body>
+</html>
